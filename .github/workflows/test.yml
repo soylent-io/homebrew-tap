@@ -1,0 +1,28 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tap this checkout
+        run: |
+          tap="$(brew --repository)/Library/Taps/soylent-io/homebrew-tap"
+          mkdir -p "$(dirname "$tap")" && ln -s "$PWD" "$tap"
+      - run: brew style soylent-io/tap
+      - run: brew install --build-from-source soylent-io/tap/lima-driver-ac
+      - run: brew test soylent-io/tap/lima-driver-ac
+      - name: Lima finds the driver and templates
+        run: |
+          set -eux
+          limactl --version
+          limactl info | jq -e '.vmTypes | index("ac")'
+          limactl tmpl copy template:ac - | grep -F 'vmType: ac'
