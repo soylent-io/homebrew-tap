@@ -17,6 +17,7 @@ jobs:
         run: |
           tap="$(brew --repository)/Library/Taps/soylent-io/homebrew-tap"
           mkdir -p "$(dirname "$tap")" && ln -s "$PWD" "$tap"
+          brew trust soylent-io/tap
       - run: brew style soylent-io/tap
       - run: brew install --build-from-source soylent-io/tap/lima-driver-ac
       - run: brew test soylent-io/tap/lima-driver-ac
