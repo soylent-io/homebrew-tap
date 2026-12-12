@@ -1,8 +1,8 @@
 class LimaDriverAc < Formula
   desc "Lima driver that runs instances as Apple containers (vmType: ac)"
   homepage "https://github.com/soylent-io/lima-driver-ac"
-  url "https://github.com/soylent-io/lima-driver-ac/archive/refs/tags/v0.1.3.tar.gz"
-  sha256 "ca96c50cc4e495b3d90ebe942916ce9a14be7a106bb3e7265c8225c07f9719bb"
+  url "https://github.com/soylent-io/lima-driver-ac/archive/refs/tags/v0.1.4.tar.gz"
+  sha256 "2382ee90bb4326d19f80279218fb90ba13df5891e50f8fce2436e5b23655d572"
   license "Apache-2.0"
 
   depends_on "go" => :build
